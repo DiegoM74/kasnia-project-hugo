@@ -67,7 +67,8 @@ volumes:
       pdf: https://drive.google.com/file/d/1DSvK0b78IkcN7k1vMzeVxFfHA9-5FKrf/view
       epub: "#"
   - num: "04"
-    state: upcoming
+    state: published
+    pdfUpdateDate: 02/12/2026
     credits:
       translator: Diego
       corrector: Diego
@@ -75,10 +76,10 @@ volumes:
       pdfTypesetter: Diego
       epubTypesetter: "-"
     propio:
-      pdf: false
+      pdf: true
       epub: false
     drive:
-      pdf: "#"
+      pdf: https://drive.google.com/file/d/1raCjMQ7kMpaXv-IrJgIkuSSl9jvc0SiH/view
       epub: "#"
   - num: "05"
     state: upcoming
