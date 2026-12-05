@@ -97,7 +97,7 @@ volumes:
       pdf: https://drive.google.com/file/d/14ySuf7gcuK16FuUMWKzbUXnLt4A1Dih0/view
       epub: "#"
   - num: "06"
-    state: upcoming
+    state: translating
     credits:
       translator: Diego
       corrector: Diego
