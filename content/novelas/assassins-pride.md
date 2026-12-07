@@ -23,129 +23,124 @@ animeAdaptation: true
 
 volumes:
   - num: "01"
-    state: "published"
-    pdfUpdateDate: "24/12/2025"
-    epubUpdateDate: "24/12/2025"
+    state: published
+    pdfUpdateDate: 24/12/2025
+    epubUpdateDate: 24/12/2025
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/1RwVFcAYmStO5h87NmNmo1DCQqT0V7d4r/view"
-      epub: "https://drive.google.com/file/d/1cQi5iX43FvkYgTt6SBV4JJ6ub9nrWcI5/view"
-
+      pdf: https://drive.google.com/file/d/1RwVFcAYmStO5h87NmNmo1DCQqT0V7d4r/view
+      epub: https://drive.google.com/file/d/1cQi5iX43FvkYgTt6SBV4JJ6ub9nrWcI5/view
   - num: "02"
-    state: "published"
-    pdfUpdateDate: "24/12/2025"
-    epubUpdateDate: "24/12/2025"
+    state: published
+    pdfUpdateDate: 24/12/2025
+    epubUpdateDate: 24/12/2025
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/1KDfeSFQVqv9Gugc-Dt3Cf1NrPaFebyxa/view"
-      epub: "https://drive.google.com/file/d/1bBhBWBBte-x7GmIKlM8oD6CmnlirQwvJ/view"
-
+      pdf: https://drive.google.com/file/d/1KDfeSFQVqv9Gugc-Dt3Cf1NrPaFebyxa/view
+      epub: https://drive.google.com/file/d/1bBhBWBBte-x7GmIKlM8oD6CmnlirQwvJ/view
   - num: "03"
-    state: "published"
-    pdfUpdateDate: "24/12/2025"
-    epubUpdateDate: "24/12/2025"
+    state: published
+    pdfUpdateDate: 24/12/2025
+    epubUpdateDate: 24/12/2025
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/1JOI9nQprcG-Fzz31WEzFzeq64KbMlEkx/view"
-      epub: "https://drive.google.com/file/d/1m2GMS3ZlNJPDiFZzOrpmMWs4rn1BZC37/view"
-
+      pdf: https://drive.google.com/file/d/1JOI9nQprcG-Fzz31WEzFzeq64KbMlEkx/view
+      epub: https://drive.google.com/file/d/1m2GMS3ZlNJPDiFZzOrpmMWs4rn1BZC37/view
   - num: "04"
-    state: "published"
-    pdfUpdateDate: "24/12/2025"
-    epubUpdateDate: "24/12/2025"
+    state: published
+    pdfUpdateDate: 24/12/2025
+    epubUpdateDate: 24/12/2025
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/1aaTE4NzDM_2TuyKaxlluAP-D3ORcaFSh/view"
-      epub: "https://drive.google.com/file/d/131l8jrDNGHGMY1ZuVPIgrcjuAwcEqQTG/view"
-
+      pdf: https://drive.google.com/file/d/1aaTE4NzDM_2TuyKaxlluAP-D3ORcaFSh/view
+      epub: https://drive.google.com/file/d/131l8jrDNGHGMY1ZuVPIgrcjuAwcEqQTG/view
   - num: "05"
-    state: "published"
-    pdfUpdateDate: "29/03/2026"
-    epubUpdateDate: "30/03/2026"
+    state: published
+    pdfUpdateDate: 29/03/2026
+    epubUpdateDate: 30/03/2026
     credits:
-      translator: "LughAT - Asistencia con IA + DeepL Translate"
-      corrector: "LughAT"
+      translator: LughAT - Asistencia con IA + DeepL Translate
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/13qAh1B6pfDac-AE9tQl8L8XnNKOB0z7m/view"
-      epub: "https://drive.google.com/file/d/1Mora-Ra3-LY1P9pJkyTWKGOYDTljbZ9Z/view"
-
+      pdf: https://drive.google.com/file/d/13qAh1B6pfDac-AE9tQl8L8XnNKOB0z7m/view
+      epub: https://drive.google.com/file/d/1Mora-Ra3-LY1P9pJkyTWKGOYDTljbZ9Z/view
   - num: "06"
-    state: "published"
-    pdfUpdateDate: "19/05/2026"
-    epubUpdateDate: "19/05/2026"
+    state: published
+    pdfUpdateDate: 19/05/2026
+    epubUpdateDate: 19/05/2026
     credits:
-      translator: "LughAT - Asistencia con IA + DeepL Translate"
-      corrector: "LughAT"
+      translator: LughAT - Asistencia con IA + DeepL Translate
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
-      epubTypesetter: "Diego"
+      pdfTypesetter: LughAT
+      epubTypesetter: Diego
     propio:
       pdf: true
       epub: true
     drive:
-      pdf: "https://drive.google.com/file/d/1j-tqSD5XBLYMzAsBykIzPOoiz0jnnkhA/view"
-      epub: "https://drive.google.com/file/d/1hTJaj_cMOFV0Omteqs04QYqSxXgXvWOl/view"
-
+      pdf: https://drive.google.com/file/d/1j-tqSD5XBLYMzAsBykIzPOoiz0jnnkhA/view
+      epub: https://drive.google.com/file/d/1hTJaj_cMOFV0Omteqs04QYqSxXgXvWOl/view
   - num: "07"
-    state: "upcoming"
+    state: preview
+    pdfUpdateDate: 07/12/2026
+    epubUpdateDate: 07/12/2026
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: Qwen 3.7 plus + DeepL Translate
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
       epub: false
     drive:
-      pdf: "#"
+      pdf: https://drive.google.com/file/d/1UyyGYj3pM-wFPzXD2TFajsWARFHWKfrX/view
       epub: "#"
-
   - num: "08"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -153,14 +148,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-
   - num: "09"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -168,14 +162,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-
   - num: "10"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -183,14 +176,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-
   - num: "11"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -198,14 +190,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-
   - num: "12"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -213,14 +204,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-
   - num: "13"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
@@ -228,14 +218,13 @@ volumes:
     drive:
       pdf: "#"
       epub: "#"
-  
   - num: "14"
-    state: "upcoming"
+    state: upcoming
     credits:
-      translator: "LughAT"
-      corrector: "LughAT"
+      translator: LughAT
+      corrector: LughAT
       editor: "-"
-      pdfTypesetter: "LughAT"
+      pdfTypesetter: LughAT
       epubTypesetter: "-"
     propio:
       pdf: false
