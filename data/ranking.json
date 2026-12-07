@@ -1,88 +1,88 @@
 {
-  "updatedAt": "2026-12-06T06:49:28.405Z",
+  "updatedAt": "2026-12-07T07:20:28.144Z",
   "periods": {
     "days7": [
       {
         "novelId": "01",
-        "percentage": 30.2
+        "percentage": 35.9
       },
       {
         "novelId": "12",
-        "percentage": 28.7
+        "percentage": 25.2
       },
       {
         "novelId": "09",
-        "percentage": 11.3
+        "percentage": 16.5
       },
       {
         "novelId": "06",
-        "percentage": 10.5
-      },
-      {
-        "novelId": "11",
-        "percentage": 5.3
+        "percentage": 6.8
       },
       {
         "novelId": "02",
-        "percentage": 4.8
+        "percentage": 5.8
+      },
+      {
+        "novelId": "11",
+        "percentage": 4.9
       },
       {
         "novelId": "04",
-        "percentage": 3.7
+        "percentage": 2.9
       },
       {
         "novelId": "13",
-        "percentage": 3.2
-      },
-      {
-        "novelId": "10",
-        "percentage": 1.1
+        "percentage": 1.9
       },
       {
         "novelId": "07",
-        "percentage": 0.8
-      },
-      {
-        "novelId": "03",
-        "percentage": 0.2
-      },
-      {
-        "novelId": "14",
-        "percentage": 0.2
+        "percentage": 0
       },
       {
         "novelId": "08",
         "percentage": 0
       },
       {
+        "novelId": "03",
+        "percentage": 0
+      },
+      {
         "novelId": "05",
+        "percentage": 0
+      },
+      {
+        "novelId": "10",
+        "percentage": 0
+      },
+      {
+        "novelId": "14",
         "percentage": 0
       }
     ],
     "days21": [
       {
         "novelId": "01",
-        "percentage": 43.9
+        "percentage": 43.3
       },
       {
         "novelId": "12",
-        "percentage": 14.6
+        "percentage": 15.5
       },
       {
         "novelId": "06",
-        "percentage": 13
+        "percentage": 13.9
       },
       {
         "novelId": "09",
-        "percentage": 12.6
+        "percentage": 11.9
       },
       {
         "novelId": "11",
-        "percentage": 6.3
+        "percentage": 6
       },
       {
         "novelId": "02",
-        "percentage": 4.3
+        "percentage": 4.8
       },
       {
         "novelId": "13",
@@ -90,7 +90,7 @@
       },
       {
         "novelId": "04",
-        "percentage": 2
+        "percentage": 1.6
       },
       {
         "novelId": "07",
@@ -120,35 +120,35 @@
     "days30": [
       {
         "novelId": "01",
-        "percentage": 32.6
+        "percentage": 32.7
       },
       {
         "novelId": "11",
-        "percentage": 29.7
+        "percentage": 29.3
       },
       {
         "novelId": "06",
-        "percentage": 9.5
+        "percentage": 9.9
       },
       {
         "novelId": "12",
-        "percentage": 9
+        "percentage": 9.4
       },
       {
         "novelId": "09",
-        "percentage": 8.8
+        "percentage": 8.4
       },
       {
         "novelId": "02",
-        "percentage": 4.9
+        "percentage": 5.3
       },
       {
         "novelId": "13",
-        "percentage": 2.7
+        "percentage": 2.4
       },
       {
         "novelId": "04",
-        "percentage": 2.2
+        "percentage": 1.9
       },
       {
         "novelId": "07",
