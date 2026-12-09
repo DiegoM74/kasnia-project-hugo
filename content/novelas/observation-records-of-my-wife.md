@@ -72,4 +72,32 @@ volumes:
     drive:
       pdf: https://drive.google.com/file/d/1iNC0OaHzNymZqQFEb6iLeiqqs4jWGexn/view
       epub: https://drive.google.com/file/d/1MLB0Jrdsi_uTRUVZkWeYbYLvwHHaE2Rv/view
+  - num: "04"
+    state: translating
+    credits:
+      translator: Diego
+      corrector: Diego
+      editor: SLN
+      pdfTypesetter: Diego
+      epubTypesetter: Diego
+    propio:
+      pdf: false
+      epub: false
+    drive:
+      pdf: "#"
+      epub: "#"
+  - num: "05"
+    state: upcoming
+    credits:
+      translator: Diego
+      corrector: Diego
+      editor: SLN
+      pdfTypesetter: Diego
+      epubTypesetter: Diego
+    propio:
+      pdf: false
+      epub: false
+    drive:
+      pdf: "#"
+      epub: "#"
 ---
