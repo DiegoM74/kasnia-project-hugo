@@ -17,7 +17,7 @@ status: "active"
 synopsis: "Tras casarse con el príncipe heredero Cecil, Bertia disfruta de una vida feliz junto a él. Sin embargo, la tranquilidad termina cuando su amiga Lysonna le pide ayuda para organizar su boda. Al viajar al Reino de Umyuve, Bertia descubre que Lysonna era en realidad una villana de la novela que leyó en su vida pasada, conocida por causar problemas por celos. Decidida a proteger el final feliz de todos, Bertia toma una insólita decisión: convertirse en la primera “villana suplente” del mundo."
 author: "Shiki"
 illustrator: "Wan Hachipisu"
-volumesReleased: 3
+volumesReleased: "5"
 demography: "Shoujo (Juvenil, Chicas)"
 mangaAdaptation: true
 animeAdaptation: true
