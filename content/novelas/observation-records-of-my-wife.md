@@ -89,13 +89,13 @@ volumes:
       pdf: https://drive.google.com/file/d/17OHgRHXjpl6Ox-tENP7w19pUszzrSQJD/view
       epub: https://drive.google.com/file/d/1DxnCh7L7MrgYE4B6sEqgySpCIujXUUWx/view
   - num: "05"
-    state: upcoming
+    state: translating
     credits:
       translator: Diego
       corrector: Diego
-      editor: SLN
+      editor: "-"
       pdfTypesetter: Diego
-      epubTypesetter: Diego
+      epubTypesetter: "-"
     propio:
       pdf: false
       epub: false
