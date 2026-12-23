@@ -15,26 +15,43 @@ if (!API_TOKEN || !ACCOUNT_ID) {
   process.exit(1);
 }
 
+const MAX_ATTEMPTS = 3;
+const RETRY_DELAY_MS = 5000;
+const BETWEEN_PERIODS_DELAY_MS = 1500;
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function safeDecodePath(requestPath) {
+  if (!requestPath) return '';
+  try {
+    return decodeURIComponent(requestPath);
+  } catch {
+    return requestPath;
+  }
+}
+
 // 1. Obtener la lista de novelas reales
 function getValidNovels() {
   const novels = {};
   const files = fs.readdirSync(CONTENT_DIR);
-  
+
   for (const file of files) {
     if (!file.endsWith('.md') || file === '_index.md') continue;
-    
+
     const content = fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8');
-    
+
     const linkMatch = content.match(/^link:\s*"?([^"\r\n]+)"?/m);
     const idMatch = content.match(/^novelId:\s*"?([^"\r\n]+)"?/m);
     const titleMatch = content.match(/^novelTitle:\s*"?([^"\r\n]+)"?/m);
-    
+
     if (linkMatch && idMatch) {
       const link = linkMatch[1];
       const novelId = idMatch[1];
       const novelTitle = titleMatch ? titleMatch[1] : link;
-      
-      // Mapear por path esperado en Cloudflare. 
+
+      // Mapear por path esperado en Cloudflare.
       // Hugo genera rutas con y sin trailing slash, usualmente detectadas con trailing slash
       novels[`/novelas/${link}/`] = { novelId, novelTitle };
       novels[`/novelas/${link}`] = { novelId, novelTitle };
@@ -47,7 +64,7 @@ function getValidNovels() {
 function fetchCloudflareData(query, variables) {
   return new Promise((resolve, reject) => {
     const postData = JSON.stringify({ query, variables });
-    
+
     const options = {
       hostname: CLOUDFLARE_API,
       path: '/client/v4/graphql',
@@ -58,7 +75,7 @@ function fetchCloudflareData(query, variables) {
         'Content-Length': Buffer.byteLength(postData)
       }
     };
-    
+
     const req = https.request(options, (res) => {
       let data = '';
       res.on('data', (chunk) => data += chunk);
@@ -74,50 +91,59 @@ function fetchCloudflareData(query, variables) {
         }
       });
     });
-    
+
     req.on('error', reject);
     req.write(postData);
     req.end();
   });
 }
 
-// 3. Procesar datos de un periodo
+// 3. Procesar datos de un periodo y calcular métricas de diagnóstico
 function processPeriod(periodData, validNovels) {
   let totalVisits = 0;
+  let maxSampleInterval = 1;
   const novelVisits = {};
-  
-  // Agrupar visitas por novelId (sumando si hay con y sin trailing slash)
+
+  // Agrupar visitas por novelId (sumando si hay con y sin trailing slash o codificadas en URL)
   if (periodData && periodData.length > 0) {
     for (const item of periodData) {
-      const p = item.dimensions.requestPath || item.dimensions.metric;
-      if (validNovels[p]) {
-        const novelId = validNovels[p].novelId;
-        const visits = item.sum.visits;
+      const rawPath = item.dimensions?.requestPath || item.dimensions?.metric || '';
+      const decodedPath = safeDecodePath(rawPath);
+      const matchedNovel = validNovels[rawPath] || validNovels[decodedPath];
+      const sampleInterval = Number(item.avg?.sampleInterval) || 1;
+
+      if (sampleInterval > maxSampleInterval) {
+        maxSampleInterval = sampleInterval;
+      }
+
+      if (matchedNovel) {
+        const novelId = matchedNovel.novelId;
+        const visits = item.sum?.visits || 0;
         novelVisits[novelId] = (novelVisits[novelId] || 0) + visits;
         totalVisits += visits;
       }
     }
   }
-  
+
   const result = [];
-  
+
   // Extraer todos los IDs únicos de validNovels para incluirlos incluso si tienen 0 visitas
-  const uniqueNovelIds = new Set(Object.values(validNovels).map(n => n.novelId));
-  
+  const uniqueNovelIds = new Set(Object.values(validNovels).map((n) => n.novelId));
+
   for (const novelId of uniqueNovelIds) {
     const visits = novelVisits[novelId] || 0;
     const percentage = totalVisits > 0 ? (visits / totalVisits) * 100 : 0;
-    
+
     // Obtener título para desempate
-    const novelTitle = Object.values(validNovels).find(n => n.novelId === novelId).novelTitle;
-    
+    const novelTitle = Object.values(validNovels).find((n) => n.novelId === novelId).novelTitle;
+
     result.push({
       novelId,
       percentage: Number(percentage.toFixed(1)),
       _title: novelTitle
     });
   }
-  
+
   // Ordenar: Mayor porcentaje primero, luego por título alfabético
   result.sort((a, b) => {
     if (b.percentage !== a.percentage) {
@@ -125,97 +151,168 @@ function processPeriod(periodData, validNovels) {
     }
     return a._title.localeCompare(b._title);
   });
-  
-  // Quitar _title de la salida final
-  return result.map(({ _title, ...rest }) => rest);
+
+  const activeNovels = Object.values(novelVisits).filter((v) => v > 0).length;
+
+  return {
+    ranking: result.map(({ _title, ...rest }) => rest),
+    stats: {
+      rowsCount: periodData ? periodData.length : 0,
+      totalVisits,
+      activeNovels,
+      maxSampleInterval: Number(maxSampleInterval.toFixed(2))
+    }
+  };
 }
 
-async function main() {
-  console.log('Iniciando actualización de ranking...');
-  const validNovels = getValidNovels();
-  console.log(`Encontradas ${new Set(Object.values(validNovels).map(n => n.novelId)).size} novelas válidas.`);
-  
-  const end = new Date();
-  const start7 = new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000);
-  const start21 = new Date(end.getTime() - 21 * 24 * 60 * 60 * 1000);
-  const start30 = new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000);
-  
+// 4. Consultar un solo periodo con reintentos si llega vacío o con muestreo alto
+async function fetchPeriodWithRetry(periodName, startDate, endDate, validNovels) {
   const query = `
-    query GetRanking($accountTag: string!, $start7: string!, $start21: string!, $start30: string!, $end: string!) {
+    query GetPeriodRanking($accountTag: string!, $start: string!, $end: string!) {
       viewer {
         accounts(filter: {accountTag: $accountTag}) {
-          days7: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start7, datetime_leq: $end },
+          rumPageloadEventsAdaptiveGroups(
+            filter: {
+              datetime_geq: $start,
+              datetime_leq: $end,
+              requestPath_like: "/novelas/%"
+            },
             limit: 1000,
             orderBy: [sum_visits_DESC]
           ) {
             dimensions { requestPath }
             sum { visits }
-          }
-          days21: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start21, datetime_leq: $end },
-            limit: 1000,
-            orderBy: [sum_visits_DESC]
-          ) {
-            dimensions { requestPath }
-            sum { visits }
-          }
-          days30: rumPageloadEventsAdaptiveGroups(
-            filter: { datetime_geq: $start30, datetime_leq: $end },
-            limit: 1000,
-            orderBy: [sum_visits_DESC]
-          ) {
-            dimensions { requestPath }
-            sum { visits }
+            avg { sampleInterval }
           }
         }
       }
     }
   `;
-  
+
   const variables = {
     accountTag: ACCOUNT_ID,
-    start7: start7.toISOString(),
-    start21: start21.toISOString(),
-    start30: start30.toISOString(),
-    end: end.toISOString()
+    start: startDate.toISOString(),
+    end: endDate.toISOString()
   };
-  
-  try {
+
+  let bestResult = null;
+
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
     const data = await fetchCloudflareData(query, variables);
-    
+
     if (data.errors) {
-      console.error('Errores en la respuesta de GraphQL:', JSON.stringify(data.errors, null, 2));
-      process.exit(1);
+      throw new Error(`Errores GraphQL en ${periodName}: ${JSON.stringify(data.errors, null, 2)}`);
     }
-    
-    const accountData = data.data.viewer.accounts[0];
-    
+
+    const accountData = data.data?.viewer?.accounts?.[0];
     if (!accountData) {
-      console.error('No se devolvió información para la cuenta. Revisa el Account ID.');
-      process.exit(1);
+      throw new Error(`No se devolvió información para la cuenta en ${periodName}. Revisa el Account ID.`);
     }
-    
-    const periods = {
-      days7: processPeriod(accountData.days7, validNovels),
-      days21: processPeriod(accountData.days21, validNovels),
-      days30: processPeriod(accountData.days30, validNovels)
-    };
-    
+
+    const rows = accountData.rumPageloadEventsAdaptiveGroups || [];
+    const processed = processPeriod(rows, validNovels);
+    const { rowsCount, totalVisits, activeNovels, maxSampleInterval } = processed.stats;
+
+    console.log(
+      `[${periodName}] intento ${attempt}/${MAX_ATTEMPTS}: filas=${rowsCount}, visitas=${totalVisits}, novelasConVisitas=${activeNovels}, sampleIntervalMax=${maxSampleInterval}`
+    );
+
+    const isBetter =
+      !bestResult ||
+      (totalVisits > 0 && bestResult.stats.totalVisits === 0) ||
+      (totalVisits > 0 &&
+        bestResult.stats.totalVisits > 0 &&
+        (maxSampleInterval < bestResult.stats.maxSampleInterval ||
+          (maxSampleInterval === bestResult.stats.maxSampleInterval &&
+            activeNovels > bestResult.stats.activeNovels) ||
+          (maxSampleInterval === bestResult.stats.maxSampleInterval &&
+            activeNovels === bestResult.stats.activeNovels &&
+            totalVisits > bestResult.stats.totalVisits)));
+
+    if (isBetter) {
+      bestResult = processed;
+    }
+
+    // Aceptar inmediatamente si hay visitas y no hubo muestreo adaptativo
+    if (totalVisits > 0 && maxSampleInterval <= 1) {
+      return processed;
+    }
+
+    if (attempt < MAX_ATTEMPTS) {
+      console.warn(
+        `[${periodName}] Respuesta vacía o muestreada (visitas=${totalVisits}, sampleIntervalMax=${maxSampleInterval}). Reintentando en ${RETRY_DELAY_MS / 1000}s...`
+      );
+      await sleep(RETRY_DELAY_MS);
+    }
+  }
+
+  return bestResult;
+}
+
+// 5. Validar integridad antes de sobrescribir ranking.json
+function validatePeriods(results) {
+  const periodNames = ['days7', 'days21', 'days30'];
+
+  for (const name of periodNames) {
+    const { totalVisits, maxSampleInterval } = results[name].stats;
+    if (totalVisits <= 0) {
+      throw new Error(
+        `Validación fallida: el periodo "${name}" devolvió 0 visitas (sampleIntervalMax=${maxSampleInterval}). Se aborta para no sobrescribir data/ranking.json con ceros.`
+      );
+    }
+  }
+
+  // Detectar degradación anómala (ej. days21 colapsado a 1 novela mientras days30 tiene tráfico variado)
+  if (results.days30.stats.activeNovels >= 4 && results.days21.stats.activeNovels <= 1) {
+    throw new Error(
+      `Validación fallida: days21 devolvió solo ${results.days21.stats.activeNovels} novela con visitas frente a ${results.days30.stats.activeNovels} en days30. Se aborta para proteger data/ranking.json.`
+    );
+  }
+}
+
+async function main() {
+  console.log('Iniciando actualización de ranking...');
+  const validNovels = getValidNovels();
+  console.log(`Encontradas ${new Set(Object.values(validNovels).map((n) => n.novelId)).size} novelas válidas.`);
+
+  const end = new Date();
+  const periodConfigs = [
+    { name: 'days7', start: new Date(end.getTime() - 7 * 24 * 60 * 60 * 1000) },
+    { name: 'days21', start: new Date(end.getTime() - 21 * 24 * 60 * 60 * 1000) },
+    { name: 'days30', start: new Date(end.getTime() - 30 * 24 * 60 * 60 * 1000) }
+  ];
+
+  try {
+    const results = {};
+
+    for (let i = 0; i < periodConfigs.length; i++) {
+      const { name, start } = periodConfigs[i];
+      results[name] = await fetchPeriodWithRetry(name, start, end, validNovels);
+
+      if (i < periodConfigs.length - 1) {
+        await sleep(BETWEEN_PERIODS_DELAY_MS);
+      }
+    }
+
+    validatePeriods(results);
+
     const rankingData = {
       updatedAt: new Date().toISOString(), // UTC timezone
-      periods
+      periods: {
+        days7: results.days7.ranking,
+        days21: results.days21.ranking,
+        days30: results.days30.ranking
+      }
     };
-    
+
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });
     }
-    
+
     fs.writeFileSync(DATA_FILE, JSON.stringify(rankingData, null, 2));
     console.log(`Ranking generado exitosamente en ${DATA_FILE}`);
-    
   } catch (error) {
-    console.error('Error obteniendo datos de Cloudflare:', error);
+    console.error('Error obteniendo datos de Cloudflare:', error.message || error);
     process.exit(1);
   }
 }
