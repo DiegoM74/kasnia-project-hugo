@@ -7,15 +7,16 @@ nameJp: "Isekai Walkingu"
 nameEn: "Isekai Walking"
 nameEs: ""
 genres:
-  - "Acción"
-  - "Aventura"
-  - "Fantasía"
+  - Acción
+  - Aventura
+  - Fantasía
+  - Romance
 link: "isekai-walking"
 status: "active"
 synopsis: "Sora, un estudiante común y corriente, ha sido invocado a otro mundo como uno de los siete “héroes elegidos” destinados a derrotar al Rey Demonio. Mientras que los otros seis reciben títulos grandiosos y estadísticas excepcionales, Sora se queda sin título, sin nivel y con una única habilidad aparentemente decepcionante: nunca se cansa al caminar. Tras ser considerado inútil para la misión, Sora es expulsado y abandonado a su suerte en las calles. Sin embargo, decide convertir el trato injusto que ha recibido y su aparentemente “inútil” habilidad en una ventaja. Con determinación, se propone ganar dinero, hacer amigos y descubrir lugares que jamás había visto antes."
 author: "arukuhito"
 illustrator: "Yu-nit"
-volumesReleased: 6
+volumesReleased: "15"
 demography: "Shounen (Juvenil, Chicos)"
 mangaAdaptation: true
 animeAdaptation: false
