@@ -89,7 +89,8 @@ volumes:
       pdf: https://drive.google.com/file/d/17OHgRHXjpl6Ox-tENP7w19pUszzrSQJD/view
       epub: https://drive.google.com/file/d/1DxnCh7L7MrgYE4B6sEqgySpCIujXUUWx/view
   - num: "05"
-    state: translating
+    state: preview
+    pdfUpdateDate: 31/12/2026
     credits:
       translator: Diego
       corrector: Diego
@@ -100,6 +101,6 @@ volumes:
       pdf: false
       epub: false
     drive:
-      pdf: "#"
+      pdf: https://drive.google.com/file/d/1uJncVAFdaQG46J1AI_DTFSvTQbQhVD9F/view
       epub: "#"
 ---
